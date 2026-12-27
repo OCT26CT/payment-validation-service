@@ -1,5 +1,6 @@
 package com.hulkhiretech.payment.controller;
 
+import com.hulkhiretech.payment.pojo.PaymentReq;
 import com.hulkhiretech.payment.service.interfaces.PaymentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,8 +20,8 @@ public class PaymentController {
 	}
 
 	@PostMapping
-	public String createPayment(@RequestBody String paymentDetails) {
-		log.info("Received payment request with details: {}", paymentDetails);
+	public String createPayment(@RequestBody PaymentReq paymentDetails) {
+		log.info("Received payment request: {}", paymentDetails);
 		
 		String response = paymentService.createPayment(paymentDetails);
 		
