@@ -1,6 +1,8 @@
 package com.hulkhiretech.payment.service.impl;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.hulkhiretech.payment.pojo.PaymentReq;
@@ -45,5 +47,15 @@ public class PaymentServiceImpl implements PaymentService {
 			log.error("Error converting PaymentReq to JSON", e);
 			throw new RuntimeException("Failed to convert PaymentReq to JSON", e);
 		}
+	}
+
+	@GetMapping("/{id}")
+	public String getPayment(@PathVariable String paymentId) {
+		log.info("Receiving request to get payment details for ID: {}", paymentId);
+
+		String response = "Payment details for ID: " + paymentId;
+		log.info("Returning response: {}", response);
+		
+		return response;
 	}
 }
