@@ -22,12 +22,10 @@ public class PaymentController {
 
 	@PostMapping
 	public String createPayment(
-			@RequestHeader("HMAC-Signature") String hmacSignature,
 			@RequestBody PaymentReq paymentDetails) {
-		log.info("Received HMAC-Signature: {}", hmacSignature);
 		log.info("Received payment request: {}", paymentDetails);
 		
-		String response = paymentService.createPayment(paymentDetails, hmacSignature);
+		String response = paymentService.createPayment(paymentDetails);
 		
 		log.info("Payment response: {}", response);
 		return response;

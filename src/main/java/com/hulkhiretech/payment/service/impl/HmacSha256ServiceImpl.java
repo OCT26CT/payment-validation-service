@@ -63,6 +63,11 @@ public class HmacSha256ServiceImpl implements HmacSha256Service {
            boolean isValid = generatedSignature.equals(incomingHmacSignature);
            log.info("Signature verification result: {}", isValid);
 
+           if(incomingHmacSignature == null || incomingHmacSignature.isBlank()) {
+               log.error("Incoming HMAC-Signature is null or empty.");
+               throw new RuntimeException("Incoming HMAC-Signature is null or empty. Payment request rejected.");
+              }
+
               if (!isValid) {
                log.error("HMAC-SHA256 signature verification failed. Incoming signature: {}, Generated signature: {}", 
                 incomingHmacSignature, generatedSignature);
